@@ -1,10 +1,8 @@
-# extraction-lab — Đánh giá model extraction và rate-limit cho API ML cục bộ (DT117)
+# Đánh giá model extraction và rate-limit cho API ML cục bộ (DT117)
 
 Khung thực nghiệm gồm một API classifier toy (FastAPI + scikit-learn), đo mức tái tạo mô hình
 (agreement) dưới ngân sách truy vấn và so sánh các phòng thủ: rate limit, làm tròn, chỉ trả nhãn,
 thêm nhiễu, cổng OOD, bộ phát hiện theo key.
-
-**Chỉ tấn công API do nhóm tự dựng, chạy trên máy cục bộ.**
 
 Hướng dẫn triển khai từng bước: [docs/HUONG_DAN_TRIEN_KHAI.md](docs/HUONG_DAN_TRIEN_KHAI.md).
 
