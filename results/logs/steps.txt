@@ -1,0 +1,17 @@
+scripts/prepare_data.py
+-m pytest -q
+scripts/env_info.py
+scripts/run_experiments.py --groups E0
+chunked
+scripts/error_analysis.py
+scripts/bench_api.py
+scripts/replicate_tramer.py --part A --datasets breast_cancer --C 1
+scripts/replicate_tramer.py --part A --datasets breast_cancer --C 100
+scripts/replicate_tramer.py --part B --datasets iris wine digits --C 1
+scripts/replicate_tramer.py --part B --datasets iris wine digits --C 100
+scripts/replicate_tramer.py --part D --datasets iris wine breast_cancer digits
+scripts/replicate_tramer.py --part E --datasets iris wine breast_cancer digits
+scripts/analyze.py
+scripts/analyze_tramer.py
+scripts/analyze_upgrade.py
+scripts/build_comparison.py

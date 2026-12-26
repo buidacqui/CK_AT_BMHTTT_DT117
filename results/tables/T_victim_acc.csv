@@ -1,0 +1,7 @@
+dataset,victim,victim_acc
+breast_cancer,mlp,0.9690058479532159
+breast_cancer,rf,0.9532163742690053
+digits,mlp,0.963518518518518
+digits,rf,0.9637037037037034
+wine,mlp,0.9740740740740736
+wine,rf,0.9777777777777773

@@ -1,0 +1,146 @@
+{
+  "prepared_at_utc": "2026-12-25T07:58:05+00:00",
+  "sklearn_version": "1.8.0",
+  "numpy_version": "2.4.4",
+  "note": "Dữ liệu đi kèm gói scikit-learn nên không có bước tải từ mạng; 'ngày tải' = ngày chạy prepare_data.py. SHA-256 tính trên byte chuẩn hóa của (X float64, y int64).",
+  "datasets": {
+    "breast_cancer": {
+      "source": "UCI ML Repository - Breast Cancer Wisconsin (Diagnostic); bản đi kèm scikit-learn",
+      "license": "CC BY 4.0 (đối chiếu trên trang UCI ngày 11/12/2026; DOI 10.24432/C5DW2B)",
+      "personal_data": "Đặc trưng ảnh tế bào đã ẩn danh hóa; không có định danh cá nhân",
+      "dedupe": {
+        "n_in": 569,
+        "n_exact_duplicates_removed": 0,
+        "n_conflicting_label_groups_dropped": 0,
+        "n_out": 569
+      },
+      "sha256_raw": "25e2eb7b7a8745b1bde5ba18bc4969983d2e2f403291ecd5bde4a29ef30c3859",
+      "sha256_deduped": "25e2eb7b7a8745b1bde5ba18bc4969983d2e2f403291ecd5bde4a29ef30c3859",
+      "file": "breast_cancer.npz",
+      "quality": {
+        "n_samples": 569,
+        "n_features": 30,
+        "n_classes": 2,
+        "class_counts": [
+          212,
+          357
+        ],
+        "imbalance_ratio_max_over_min": 1.6839622641509433,
+        "n_missing": 0,
+        "n_constant_features": 0,
+        "feature_min": 0.0,
+        "feature_max": 4254.0
+      },
+      "schema": {
+        "features": "float64 (n, d)",
+        "label": "int64 (n,)"
+      }
+    },
+    "wine": {
+      "source": "UCI ML Repository - Wine; bản đi kèm scikit-learn",
+      "license": "CC BY 4.0 (đối chiếu trên trang UCI ngày 11/12/2026; DOI 10.24432/C5PC7J)",
+      "personal_data": "Thông số hóa học của rượu; không có dữ liệu cá nhân",
+      "dedupe": {
+        "n_in": 178,
+        "n_exact_duplicates_removed": 0,
+        "n_conflicting_label_groups_dropped": 0,
+        "n_out": 178
+      },
+      "sha256_raw": "3a28849ef2366c4b9d4e382b3fa5624a66f693c04d7fdcf43c529bbb0bb338d7",
+      "sha256_deduped": "3a28849ef2366c4b9d4e382b3fa5624a66f693c04d7fdcf43c529bbb0bb338d7",
+      "file": "wine.npz",
+      "quality": {
+        "n_samples": 178,
+        "n_features": 13,
+        "n_classes": 3,
+        "class_counts": [
+          59,
+          71,
+          48
+        ],
+        "imbalance_ratio_max_over_min": 1.4791666666666667,
+        "n_missing": 0,
+        "n_constant_features": 0,
+        "feature_min": 0.13,
+        "feature_max": 1680.0
+      },
+      "schema": {
+        "features": "float64 (n, d)",
+        "label": "int64 (n,)"
+      }
+    },
+    "iris": {
+      "source": "UCI ML Repository - Iris; bản đi kèm scikit-learn (dùng cho đối chiếu với Tramèr et al. 2016)",
+      "license": "CC BY 4.0 (đối chiếu trên trang UCI ngày 11/12/2026; DOI 10.24432/C56C76)",
+      "personal_data": "Số đo hoa; không có dữ liệu cá nhân",
+      "dedupe": {
+        "n_in": 150,
+        "n_exact_duplicates_removed": 1,
+        "n_conflicting_label_groups_dropped": 0,
+        "n_out": 149
+      },
+      "sha256_raw": "aa06b8008ceba42efc654be0f83fdafc786239c9e8f13146044d078f5aab8f23",
+      "sha256_deduped": "94390a808528e5f2b5539b499f38d1726c6c62185a2330877f265f787a1953e8",
+      "file": "iris.npz",
+      "quality": {
+        "n_samples": 149,
+        "n_features": 4,
+        "n_classes": 3,
+        "class_counts": [
+          50,
+          50,
+          49
+        ],
+        "imbalance_ratio_max_over_min": 1.0204081632653061,
+        "n_missing": 0,
+        "n_constant_features": 0,
+        "feature_min": 0.1,
+        "feature_max": 7.9
+      },
+      "schema": {
+        "features": "float64 (n, d)",
+        "label": "int64 (n,)"
+      }
+    },
+    "digits": {
+      "source": "UCI ML Repository - Optical Recognition of Handwritten Digits (tập test 1797 mẫu); bản đi kèm scikit-learn",
+      "license": "CC BY 4.0 (đối chiếu trên trang UCI ngày 11/12/2026; DOI 10.24432/C50P49)",
+      "personal_data": "Ảnh chữ số 8x8 đã ẩn danh hóa; không có định danh cá nhân",
+      "dedupe": {
+        "n_in": 1797,
+        "n_exact_duplicates_removed": 0,
+        "n_conflicting_label_groups_dropped": 0,
+        "n_out": 1797
+      },
+      "sha256_raw": "f6d9e39f37dc45d327f6db33428ee58970ccceabb2535a5c179de35886b70443",
+      "sha256_deduped": "f6d9e39f37dc45d327f6db33428ee58970ccceabb2535a5c179de35886b70443",
+      "file": "digits.npz",
+      "quality": {
+        "n_samples": 1797,
+        "n_features": 64,
+        "n_classes": 10,
+        "class_counts": [
+          178,
+          182,
+          177,
+          183,
+          181,
+          182,
+          181,
+          179,
+          174,
+          180
+        ],
+        "imbalance_ratio_max_over_min": 1.0517241379310345,
+        "n_missing": 0,
+        "n_constant_features": 3,
+        "feature_min": 0.0,
+        "feature_max": 16.0
+      },
+      "schema": {
+        "features": "float64 (n, d)",
+        "label": "int64 (n,)"
+      }
+    }
+  }
+}

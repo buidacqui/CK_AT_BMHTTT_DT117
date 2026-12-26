@@ -1,0 +1,63 @@
+# Cấu hình thí nghiệm. Mọi tham số của ma trận thí nghiệm nằm ở đây.
+data_dir: data/derived
+seeds: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]   # mỗi seed -> chia dữ liệu, huấn luyện victim, ngẫu nhiên attacker khác nhau
+datasets: [breast_cancer, wine, digits]
+victims: [mlp, rf]
+split: [0.4, 0.3, 0.3]          # victim-train / attacker-pool / test
+n_box_eval: 2000                # số điểm đều trong hộp để đo fidelity ngoại suy
+bootstrap: 2000
+
+defenses:
+  none:         {output: probs}
+  round1:       {output: round1}
+  label:        {output: label}
+  gauss0.1:     {output: probs, sigma: 0.1}
+  gauss0.3:     {output: probs, sigma: 0.3}
+  flip0.1:      {output: label, flip: 0.1}
+  gated_probs:  {output: probs, gate: true, gate_sigma: 0.5, gate_pct: 99}   # biến thể đề xuất
+  gated_label:  {output: label, gate: true, gate_flip: 0.4, gate_pct: 99}    # biến thể đề xuất
+  penalty0.5:   {output: probs, sigma: 0.5}      # đầu ra 'suy giảm' cho key bị gắn cờ (E6b)
+
+E1:  # đường cong ngân sách, không phòng thủ (baseline)
+  strategies: [uniform, pool, active]
+  outputs: [none, label]          # tên phòng thủ: none = xác suất đầy đủ; label = chỉ nhãn
+  budgets: [20, 60, 100, 200, 500, 1000]
+
+E2:  # ma trận phòng thủ ở ngân sách cố định
+  budget: 500
+  strategies: [uniform, pool, active]
+  defenses: [none, round1, label, gauss0.1, gauss0.3, flip0.1, gated_probs, gated_label]
+
+E3:  # rate limit + Sybil
+  strategy: pool
+  desired_budget: 1000
+  horizon_seconds: 3600
+  burst: 20
+  rates: [0.02, 0.1, 0.5, 2.5]    # token/giây
+  keys: [1, 5, 20]
+  legit_qps: [0.01, 0.05, 0.2, 1.0]
+
+E5:  # attacker thích nghi + ablation
+  budget: 500
+  avg_noise_defense: gauss0.3
+  repeats: [1, 5]
+  gate_pcts: [90, 95, 99]
+  gate_sigmas: [0.3, 0.5]
+  gate_strategies: [uniform, pool, mixup]
+
+E0:  # equation-solving trên victim hồi quy logistic
+  strategies: [uniform, pool]
+  defenses: [none, round1, gauss0.1, gated_probs]
+
+E6a:  # [CẢI TIẾN] chiến lược mới coreset/hybrid; so với pool/active của E1 (cùng ô, cùng ngân sách)
+  strategies: [coreset, hybrid]
+  outputs: [none, label]
+  budgets: [20, 60, 100, 200, 500, 1000]
+
+E6b:  # [CẢI TIẾN] bộ phát hiện trích xuất theo key (cửa sổ trượt) so với cổng OOD theo truy vấn
+  budget: 500
+  strategies: [uniform, pool, mixup, active, hybrid]
+  window: 50
+  thetas: [0.1, 0.3, 0.5]
+  main_theta: 0.3
+  legit_queries: 300

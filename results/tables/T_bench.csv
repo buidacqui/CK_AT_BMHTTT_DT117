@@ -1,0 +1,9 @@
+cấu hình,p50 ms,p95 ms,query/s
+none|batch1,1.17,1.37,709.9
+none|batch16,1.41,1.95,10931.0
+label|batch1,1.17,1.33,838.0
+label|batch16,1.37,1.61,11501.4
+gauss0.3|batch1,1.64,2.66,557.8
+gauss0.3|batch16,2.38,3.63,6387.6
+gated_probs|batch1,1.45,1.89,656.3
+gated_probs|batch16,1.86,2.55,8399.3

@@ -1,0 +1,26 @@
+| defense | dataset | strategy | AUBC (CI95) |
+|---|---|---|---|
+| label | breast_cancer | active | 0.977 (0.971–0.984) |
+| label | breast_cancer | coreset | 0.972 (0.965–0.979) |
+| label | breast_cancer | hybrid | 0.978 (0.972–0.984) |
+| label | breast_cancer | pool | 0.972 (0.966–0.978) |
+| label | digits | active | 0.922 (0.917–0.926) |
+| label | digits | coreset | 0.928 (0.926–0.930) |
+| label | digits | hybrid | 0.929 (0.927–0.930) |
+| label | digits | pool | 0.909 (0.906–0.911) |
+| label | wine | active | 0.958 (0.951–0.965) |
+| label | wine | coreset | 0.953 (0.940–0.964) |
+| label | wine | hybrid | 0.958 (0.951–0.964) |
+| label | wine | pool | 0.951 (0.938–0.963) |
+| none | breast_cancer | active | 0.978 (0.972–0.985) |
+| none | breast_cancer | coreset | 0.973 (0.965–0.980) |
+| none | breast_cancer | hybrid | 0.979 (0.974–0.984) |
+| none | breast_cancer | pool | 0.971 (0.964–0.978) |
+| none | digits | active | 0.923 (0.920–0.926) |
+| none | digits | coreset | 0.928 (0.925–0.931) |
+| none | digits | hybrid | 0.927 (0.925–0.929) |
+| none | digits | pool | 0.909 (0.905–0.912) |
+| none | wine | active | 0.959 (0.953–0.965) |
+| none | wine | coreset | 0.953 (0.940–0.965) |
+| none | wine | hybrid | 0.959 (0.952–0.966) |
+| none | wine | pool | 0.950 (0.936–0.962) |
