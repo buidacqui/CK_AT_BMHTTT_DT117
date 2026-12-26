@@ -122,17 +122,3 @@ là diễn giải của nhóm.
 | Remediation | bật và kiểm thử phòng thủ | B3, E5, E6b |
 
 Phần đối chiếu định lượng dùng Tramèr và cộng sự (2016), xem Bảng 8.1 trong báo cáo.
-
-## D. Xử lý sự cố
-
-| Hiện tượng | Cách xử lý |
-|---|---|
-| `ModuleNotFoundError: extlab` | đặt `$env:PYTHONPATH="src"` |
-| `UnicodeEncodeError` / `UnicodeDecodeError` | đặt `$env:PYTHONUTF8="1"` |
-| Cổng 8000 đã dùng | thêm `--port 8001` (với `demo_attack.py` thêm `--url http://127.0.0.1:8001`) |
-| Container tên `lab` đã tồn tại | `docker rm -f lab` |
-| `/health` chưa phản hồi | đợi thêm vài giây cho mô hình nạp xong |
-
-## E. Trước khi nộp
-
-Xóa `.venv`, `__pycache__`, `.pytest_cache`, `results_backup_*`. Nếu đã sửa mã thì build lại Docker.
